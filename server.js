@@ -1,25 +1,40 @@
 import express from "express";
 
 const app = express();
-app.use(express.text());
+app.use(express.json());
 const PORT = 8080;
+
 //get, post, put, delete
 // app.get("/hello", (req, res) => {
 //     res.json({message: "мяу мяу мяу"})
 // })
 
-app.post("/hello", (req, res) => {
-    const name = (req.body || "").trim();
+function generateId() {
+    
+    return Math.random().toString(36).substring(2,10)
+    
+}
 
-    if (!name) {
-        res.status(400).json({error: `Введите имя`})
-    }
-    res.status(200).json({message: `Hello ${name}`})
-})
-
-
-
-app.listen(PORT, () => {
-    console.log(`Server running on PORT ${PORT}`);
+let todos = [];
+app.get("/", (req, res) => {
+    res.json(todos);
 });
 
+app.post("/todos", (req, res) => {
+    const {text} = req.body;
+
+    if (!text) {
+        return res.status(400).json({error: "Введите задачу"})
+    }
+
+    const todo = {id: generateId, text}
+
+    todos.push(todo)
+
+    res.status(200).json(todo)
+});
+
+
+app.listen(PORT, ()=>{
+    console.log("сервер запущен")
+})

@@ -30,37 +30,49 @@ node server.js
 ## адрес и порт
 
 базовый адрес: `http://localhost:8080`
-endpoint: `POST /hello`
-полный URL: `http://localhost:8080/hello`
+endpoints: `POST /todos`
+          `GET /`
 
 ## проверка через curl
 
 ### успешный запрос
 
 ```bash
-curl -X POST "http://localhost:8080/hello" \
-  -H "Content-Type: text/plain" \
-  --data "cot"
+curl -X POST "http://localhost:8080/todos" \
+  -H "Content-Type: application/json" \
+  -d "{\"text\":\"new task\"}"
 ```
 
 Ожидаемый JSON-ответ:
 
 ```json
-{"message":"Hello, cot"}
+{"text":"new task"}
+```
+
+### вывод всех задач
+
+```bash
+curl http://localhost:8080/ 
+```
+
+Ожидаемый JSON-ответ:
+
+```json
+[{"text":"new task"}]
 ```
 
 ### Ошибка (пустое имя)
 
 ```bash
-curl -X POST "http://localhost:8080/hello" \
-  -H "Content-Type: text/plain" \
-  --data " "
+curl -X POST "http://localhost:8080/todos" \
+  -H "Content-Type: application/json" \
+  -d "{\"text\":\"\"}"
 ```
 
 Ожидаемый JSON-ответ:
 
 ```json
-{"error":"Введите имя"}
+{"error":"Введите задачу"}
 ```
 
 ## остановить сервер Ctrl + C.
